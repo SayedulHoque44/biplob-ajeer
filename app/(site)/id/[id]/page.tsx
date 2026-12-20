@@ -5,10 +5,11 @@ import MissingPermit from "@/components/MissingPermit";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-type PageProps = { params: { id: string } };
+type PageProps = { params: Promise<{ id: string }> };
 
 export default async function IdPage({ params }: PageProps) {
-  const record = await getRecord(params.id);
+  const { id } = await params;
+  const record = await getRecord(id);
   return (
     <div className="container">
       {record ? <InfoCard record={record} /> : (

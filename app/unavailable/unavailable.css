@@ -1,0 +1,8 @@
+/*
+ * Tailwind CSS for the /unavailable page only.
+ * - Imported from app/unavailable/layout.tsx, so it is loaded on this route only.
+ * - source(none) + @source: classes are generated from this folder only, so
+ *   class names used elsewhere (e.g. "container") never get Tailwind styles.
+ */
+@import "tailwindcss" source(none);
+@source "./";
